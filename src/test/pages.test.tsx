@@ -164,6 +164,7 @@ describe("project routes", () => {
     renderProject(`/${locale}/projects/storyflow`, locale);
     expect(screen.getByRole("heading", { level: 1, name: "叙流 - 可视化小说创作工作台" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "保存与整理" })).toBeInTheDocument();
+    expect(screen.queryByText(/Preparing for App Store release|App Store 上架准备中|App Store公開準備中/)).not.toBeInTheDocument();
     expect(screen.getByAltText("叙流应用图标")).toHaveClass("object-contain");
     const destinations = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
     expect(destinations).toContain("/storyflow/support/");

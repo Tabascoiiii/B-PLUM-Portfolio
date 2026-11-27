@@ -6,6 +6,7 @@ export const projects: Project[] = [
   "slug": "storyflow",
   "year": "2026",
   "status": "release-preparation",
+  "hideStatus": true,
   "technologies": [
     "Swift",
     "SwiftUI",
@@ -53,8 +54,8 @@ export const projects: Project[] = [
         },
         {
           "id": "outcome",
-          "title": "当前进度",
-          "content": "应用正在准备上架 Mac App Store，尚未开放下载。计划支持 macOS 14 及以上的 Apple 芯片 Mac，兼容性测试尚未全部完成。\n\n免费版可保留一篇活动文章，多篇文章通过一次购买解锁。美国区基准价为 US$9.99，其他地区以商店显示为准。保存、备份和导出免费。"
+          "title": "使用与购买",
+          "content": "可以使用基本创作功能，创建多篇文章需付费解锁。一次购买，无需订阅，具体价格以 App Store 显示为准。"
         }
       ],
       "gallery": [

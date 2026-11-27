@@ -31,6 +31,7 @@ export interface Project {
   slug: string;
   year: string;
   status: ProjectStatus;
+  hideStatus?: boolean;
   technologies: string[];
   platform: string;
   coverImage: ProjectImage;
