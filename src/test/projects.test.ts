@@ -4,8 +4,9 @@ import { getAdjacentProjects, getProject, getProjectLocale, projects } from "../
 describe("project content", () => {
   const caseStudySectionIds = ["context", "contribution", "decisions", "implementation", "outcome"];
 
-  it("keeps the four real projects in the intended order", () => {
+  it("keeps the five real projects in the intended order", () => {
     expect(projects.filter((project) => project.featured).map((project) => project.slug)).toEqual([
+      "storyflow",
       "desktop-time-companion",
       "fusheng-records",
       "easy-cat-minesweeper",
@@ -26,7 +27,7 @@ describe("project content", () => {
   });
 
   it("uses the shared case study structure for every project", () => {
-    for (const project of projects) {
+    for (const project of projects.filter((project) => project.slug !== "storyflow")) {
       expect(getProjectLocale(project, "en").sections.map((section) => section.id)).toEqual(caseStudySectionIds);
       expect(getProjectLocale(project, "en").sections.map((section) => section.title)).toEqual([
         "Context & goal",
@@ -42,23 +43,34 @@ describe("project content", () => {
     }
   });
 
+  it("uses Chinese content for StoryFlow when another site language is selected", () => {
+    const project = getProject("storyflow")!;
+    expect(Object.keys(project.locales)).toEqual(["zh"]);
+    for (const locale of ["zh", "en", "ja"] as const) {
+      expect(getProjectLocale(project, locale)).toBe(project.locales.zh);
+      expect(getProjectLocale(project, locale).sections.map((section) => section.id)).toEqual(caseStudySectionIds);
+    }
+    expect(project.liveUrl).toBeUndefined();
+    expect(project.status).toBe("release-preparation");
+  });
+
   it("resolves Fusheng Records with three locales and two supporting gallery frames", () => {
     const project = getProject("fusheng-records");
 
-    expect(project?.locales.en.title).toBe("B-PLUM-FushengRecords");
-    expect(project?.locales.ja.category).toBe("エージェントスキルプラグイン");
+    expect(project?.locales.en?.title).toBe("B-PLUM-FushengRecords");
+    expect(project?.locales.ja?.category).toBe("エージェントスキルプラグイン");
     expect(project?.locales.zh.category).toBe("智能体技能插件");
     expect(project?.gallery).toHaveLength(2);
     expect(project?.repositoryUrl).toBe("https://github.com/Tabascoiiii/B-PLUM-FushengRecords");
   });
 
   it("resolves B-PLUM-Ask with two supporting gallery frames", () => {
-    expect(getProject("plum-b")?.locales.en.title).toBe("B-PLUM-Ask");
+    expect(getProject("plum-b")?.locales.en?.title).toBe("B-PLUM-Ask");
     expect(getProject("plum-b")?.gallery).toHaveLength(2);
   });
 
   it("preserves project-specific technical terms in the rewritten English and Japanese copy", () => {
-    const localizedContent = (slug: string, locale: "en" | "ja") => getProject(slug)?.locales[locale].sections.map((section) => section.content).join(" ") ?? "";
+    const localizedContent = (slug: string, locale: "en" | "ja") => getProject(slug)?.locales[locale]?.sections.map((section) => section.content).join(" ") ?? "";
 
     for (const locale of ["en", "ja"] as const) {
       expect(localizedContent("desktop-time-companion", locale)).toContain("AppKit");
@@ -80,12 +92,12 @@ describe("project content", () => {
 
   it("returns circular previous and next projects", () => {
     expect(getAdjacentProjects("desktop-time-companion").next?.slug).toBe("fusheng-records");
-    expect(getAdjacentProjects("desktop-time-companion").previous?.slug).toBe("plum-b");
+    expect(getAdjacentProjects("desktop-time-companion").previous?.slug).toBe("storyflow");
     expect(getAdjacentProjects("fusheng-records").next?.slug).toBe("easy-cat-minesweeper");
     expect(getAdjacentProjects("fusheng-records").previous?.slug).toBe("desktop-time-companion");
     expect(getAdjacentProjects("easy-cat-minesweeper").next?.slug).toBe("plum-b");
     expect(getAdjacentProjects("easy-cat-minesweeper").previous?.slug).toBe("fusheng-records");
-    expect(getAdjacentProjects("plum-b").next?.slug).toBe("desktop-time-companion");
+    expect(getAdjacentProjects("plum-b").next?.slug).toBe("storyflow");
     expect(getAdjacentProjects("plum-b").previous?.slug).toBe("easy-cat-minesweeper");
   });
 });

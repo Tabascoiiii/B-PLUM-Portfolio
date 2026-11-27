@@ -40,5 +40,5 @@ export interface Project {
   supportUrl?: string;
   privacyPolicyUrl?: string;
   featured: boolean;
-  locales: Record<Locale, ProjectLocale>;
+  locales: Partial<Record<Locale, ProjectLocale>> & { zh: ProjectLocale };
 }

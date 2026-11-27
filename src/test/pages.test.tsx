@@ -157,7 +157,18 @@ describe("project routes", () => {
     expect(screen.getByText("Preparing for App Store release")).toBeInTheDocument();
     expect(screen.getByAltText("Desktop Time Companion app icon")).toHaveClass("object-contain");
     expect(screen.getByRole("link", { name: /next project/i })).toHaveAttribute("href", "/en/projects/fusheng-records");
-    expect(screen.getByRole("link", { name: /previous project/i })).toHaveAttribute("href", "/en/projects/plum-b");
+    expect(screen.getByRole("link", { name: /previous project/i })).toHaveAttribute("href", "/en/projects/storyflow");
+  });
+
+  it.each(["zh", "en", "ja"] as const)("renders Chinese StoryFlow content in the %s site without broken support links", (locale) => {
+    renderProject(`/${locale}/projects/storyflow`, locale);
+    expect(screen.getByRole("heading", { level: 1, name: "叙流 - 可视化小说创作工作台" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "保存与整理" })).toBeInTheDocument();
+    expect(screen.getByAltText("叙流应用图标")).toHaveClass("object-contain");
+    const destinations = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(destinations).toContain("/storyflow/support/");
+    expect(destinations).toContain("/storyflow/privacy/");
+    expect(destinations.some((url) => url?.includes("apps.apple.com"))).toBe(false);
   });
 
   it("renders the Easy Cat Minesweeper repository action", () => {
@@ -188,7 +199,7 @@ describe("project routes", () => {
     expect(screen.getByText("Generated hexagram reading")).toBeInTheDocument();
     expect(screen.getByText("Empty input screen")).toBeInTheDocument();
     expect(screen.getByText("Completed input screen")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /next project/i })).toHaveAttribute("href", "/en/projects/desktop-time-companion");
+    expect(screen.getByRole("link", { name: /next project/i })).toHaveAttribute("href", "/en/projects/storyflow");
     expect(screen.getByRole("link", { name: /previous project/i })).toHaveAttribute("href", "/en/projects/easy-cat-minesweeper");
   });
 
@@ -209,7 +220,7 @@ describe("home sections", () => {
     expect(screen.getByRole("heading", { name: "A space for ideas." })).toHaveAttribute("id", "about");
     expect(screen.getByRole("heading", { name: "Selected projects." })).toHaveAttribute("id", "works");
     expect(screen.getByText("Contact", { selector: "p" })).toHaveAttribute("id", "contact");
-    expect(screen.getByText("4", { selector: "span" })).toBeInTheDocument();
+    expect(screen.getByText("5", { selector: "span" })).toBeInTheDocument();
   });
 
   it("opens one support panel from the native homepage actions and closes it with Escape", () => {

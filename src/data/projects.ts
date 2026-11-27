@@ -2,6 +2,104 @@ import type { Locale } from "../i18n";
 import type { Project } from "../types/project";
 
 export const projects: Project[] = [
+{
+  "slug": "storyflow",
+  "year": "2026",
+  "status": "release-preparation",
+  "technologies": [
+    "Swift",
+    "SwiftUI",
+    "AppKit",
+    "SQLite",
+    "StoreKit 2"
+  ],
+  "platform": "macOS 14+ · Apple silicon",
+  "coverImage": {
+    "src": "/images/storyflow/app-icon.png",
+    "fit": "contain"
+  },
+  "supportUrl": "/storyflow/support/",
+  "privacyPolicyUrl": "/storyflow/privacy/",
+  "featured": true,
+  "locales": {
+    "zh": {
+      "title": "叙流 - 可视化小说创作工作台",
+      "category": "桌面应用",
+      "summary": "从碎片化灵感到完整故事，构建人物、世界观与写作大纲",
+      "coverImage": {
+        "alt": "叙流应用图标",
+        "caption": "叙流 · Mac 小说创作工作台"
+      },
+      "sections": [
+        {
+          "id": "context",
+          "title": "关于叙流",
+          "content": "叙流是一款面向小说创作者的 Mac 应用。从记录零散灵感、整理人物与世界观，到规划大纲和撰写正文。旨在在同一个工作台里逐步展开故事而不被打断思绪。"
+        },
+        {
+          "id": "contribution",
+          "title": "灵感与写作",
+          "content": "随时记录零散的情节和想法，旨在减少记录灵感的同时所需操作，在构思的时候尽可能靠近心流状态。在记录的同时整理人物与世界观资料，与灵感内容进行关联。也可自行在灵感块中加入标签。根据标签来整理创作的灵感。创作的灵感加入章节。一边查看参考的同时可展开正文。"
+        },
+        {
+          "id": "decisions",
+          "title": "保存与整理",
+          "content": "创作内容保存在 Mac 本地，支持自动保存、独立备份与恢复，以及 TXT 正文导出。人物和地点资料可以关联到文字，修改资料名称不会改写原文。"
+        },
+        {
+          "id": "implementation",
+          "title": "本地使用",
+          "content": "应用无需注册账号，不设稿件服务器或应用内云同步。购买由 Apple 处理，首次购买和恢复购买需要联网。"
+        },
+        {
+          "id": "outcome",
+          "title": "当前进度",
+          "content": "应用正在准备上架 Mac App Store，尚未开放下载。计划支持 macOS 14 及以上的 Apple 芯片 Mac，兼容性测试尚未全部完成。\n\n免费版可保留一篇活动文章，多篇文章通过一次购买解锁。美国区基准价为 US$9.99，其他地区以商店显示为准。保存、备份和导出免费。"
+        }
+      ],
+      "gallery": [
+        {
+          "alt": "在画板上记下灵感",
+          "caption": "在画板上记下灵感"
+        },
+        {
+          "alt": "给人物关联资料",
+          "caption": "给人物关联资料"
+        },
+        {
+          "alt": "用标签整理线索",
+          "caption": "用标签整理线索"
+        },
+        {
+          "alt": "把灵感整理进章节",
+          "caption": "把灵感整理进章节"
+        },
+        {
+          "alt": "看着灵感写正文",
+          "caption": "看着灵感写正文"
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/images/storyflow/screenshot-01.png"
+    },
+    {
+      "src": "/images/storyflow/screenshot-02.png"
+    },
+    {
+      "src": "/images/storyflow/screenshot-03.png"
+    },
+    {
+      "src": "/images/storyflow/screenshot-04.png"
+    },
+    {
+      "src": "/images/storyflow/screenshot-05.png"
+    }
+  ]
+},
+
   {
     slug: "desktop-time-companion",
     year: "2026",
@@ -246,7 +344,7 @@ export function getProject(slug: string) {
 }
 
 export function getProjectLocale(project: Project, locale: Locale) {
-  return project.locales[locale];
+  return project.locales[locale] ?? project.locales.zh;
 }
 
 export function getAdjacentProjects(slug: string) {
